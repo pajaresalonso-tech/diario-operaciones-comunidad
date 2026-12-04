@@ -177,19 +177,158 @@
     .calc-input:focus, .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--green-light); }
     .calc-suffix { position: absolute; right: 12px; font-size: 11px; color: var(--text-muted); font-family: var(--mono); pointer-events: none; }
 
-    .filter-select {
+    /* ─── FILTROS HISTORIAL (.filters-bar) ─── */
+    .filters-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .filter-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       background: var(--bg-secondary);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 7px 12px;
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .filter-toggle-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .filter-toggle-btn.active {
+      background: var(--green-dim);
+      border-color: var(--green);
+      color: var(--green-light);
+    }
+
+    .filter-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .filter-toggle-btn.active .filter-count-pill {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    /* ─── DESPLEGABLE PERSONALIZADO TIPO DE OPERACIÓN ─── */
+    .filter-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .filter-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
       color: var(--text-primary);
       font-family: var(--sans);
       font-size: 13px;
       font-weight: 600;
-      outline: none;
       cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
     }
-    .filter-select:focus { border-color: var(--green-light); }
+    .filter-dropdown-btn:hover {
+      background: var(--bg-hover);
+    }
+    .filter-dropdown-btn.filter-trade {
+      background: var(--blue-dim);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .filter-dropdown-btn.filter-swing {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .filter-dropdown-arrow {
+      font-size: 10px;
+      opacity: 0.8;
+      transition: transform 0.15s;
+    }
+    .filter-dropdown.open .filter-dropdown-arrow {
+      transform: rotate(180deg);
+    }
+    .filter-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 195px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .filter-dropdown.open .filter-dropdown-menu {
+      display: flex;
+    }
+    .filter-dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .filter-dropdown-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .filter-dropdown-item.selected {
+      color: var(--text-primary);
+      font-weight: 700;
+      background: var(--bg-secondary);
+    }
+    .filter-dropdown-check {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green-light);
+      opacity: 0;
+    }
+    .filter-dropdown-item.selected .filter-dropdown-check {
+      opacity: 1;
+    }
 
     .hero-shares-box { background: linear-gradient(145deg, rgba(0, 143, 76, 0.16), var(--bg-secondary)); border: 2px solid var(--green); border-radius: 12px; padding: 1.1rem; text-align: center; margin-bottom: 0.85rem; }
     .hero-shares-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green-light); margin-bottom: 4px; }
@@ -284,6 +423,7 @@
     .badge-short { background: var(--red-dim); color: var(--red); }
     .badge-trade { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(88, 166, 255, 0.25); }
     .badge-swing { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(245, 166, 35, 0.3); }
+    .badge-partial { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(245, 166, 35, 0.3); margin-left: 5px; }
 
     .tag-pill { display: inline-flex; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-family: var(--mono); background: var(--blue-dim); color: var(--blue); }
     .thumb-btn { width: 34px; height: 26px; border-radius: 5px; border: 1px dashed var(--border); background: transparent; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -350,6 +490,10 @@
       .dashboard-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .hero-shares-num { font-size: 32px; }
+      .filters-bar .search-box,
+      .filters-bar .filter-toggle-btn,
+      .filters-bar .filter-dropdown { flex: 1; max-width: none; }
+      .filters-bar .filter-dropdown-btn { width: 100%; }
     }
   </style>
 </head>
@@ -549,17 +693,38 @@
   <!-- PESTAÑA 1: HISTORIAL -->
   <div id="tab-journal" class="tab-content">
     <div class="section-header">
-      <div style="display:flex; align-items:center; gap: 10px; flex:1; flex-wrap:wrap;">
+      <div class="filters-bar">
         <h2 style="font-size: 15px; font-weight: 600;">Operaciones</h2>
         <div class="search-box">
           <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
           <input type="text" id="tickerSearchInput" class="search-input" placeholder="Buscar ticker..." oninput="renderTable()" style="text-transform:uppercase;">
         </div>
-        <select id="typeFilterSelect" class="filter-select" onchange="renderTable()">
-          <option value="ALL">Todos los tipos</option>
-          <option value="TRADE">Solo TRADE</option>
-          <option value="SWING">Solo SWING</option>
-        </select>
+
+        <button type="button" id="openOnlyFilterBtn" class="filter-toggle-btn" aria-pressed="false" onclick="toggleOpenOnlyFilter()">
+          <span>🟢 Solo abiertas</span>
+          <span id="openTradesCount" class="filter-count-pill">0</span>
+        </button>
+
+        <div class="filter-dropdown" id="typeFilterDropdown">
+          <button type="button" id="typeFilterBtn" class="filter-dropdown-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleTypeDropdown(event)">
+            <span>Tipo de operación</span>
+            <span class="filter-dropdown-arrow">▼</span>
+          </button>
+          <div class="filter-dropdown-menu" role="listbox">
+            <button type="button" class="filter-dropdown-item selected" data-value="ALL" onclick="selectTypeFilter('ALL')">
+              <span>Todos los tipos</span>
+              <span class="filter-dropdown-check">✓</span>
+            </button>
+            <button type="button" class="filter-dropdown-item" data-value="TRADE" onclick="selectTypeFilter('TRADE')">
+              <span>Solo TRADE</span>
+              <span class="filter-dropdown-check">✓</span>
+            </button>
+            <button type="button" class="filter-dropdown-item" data-value="SWING" onclick="selectTypeFilter('SWING')">
+              <span>Solo SWING</span>
+              <span class="filter-dropdown-check">✓</span>
+            </button>
+          </div>
+        </div>
       </div>
       <button class="btn btn-primary" onclick="openAddModal()">+ Nueva Operación</button>
     </div>
@@ -907,7 +1072,7 @@
 
         <div class="form-group">
           <label class="form-label">Títulos / Acciones</label>
-          <input type="number" inputmode="decimal" class="form-input" id="f-shares" step="any" placeholder="Ej: 100" oninput="autoCalcularPnL()">
+          <input type="number" inputmode="decimal" class="form-input" id="f-shares" step="any" placeholder="Ej: 100" oninput="recalcPartials(); autoCalcularPnL();">
         </div>
         <div class="form-group">
           <label class="form-label">Precio de Entrada ($)</label>
@@ -996,6 +1161,10 @@
           <div style="font-size:10px; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Capital Invertido</div>
           <div id="dt-invested" class="cell-mono" style="font-size:13px; font-weight:600; color:var(--text-primary); margin-top:2px;">—</div>
         </div>
+        <div style="grid-column: 1 / -1; background:var(--bg-secondary); padding:10px; border-radius:8px; border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:10px; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Riesgo Monetario (1R)</div>
+          <div id="info-risk-usd" class="cell-mono" style="font-size:14px; font-weight:700; color:var(--gold);">—</div>
+        </div>
       </div>
 
       <!-- PARÁMETROS CLAVE -->
@@ -1039,7 +1208,7 @@
       <!-- RESULTADO / SALIDA -->
       <div id="dt-exit-box" style="background:var(--bg-secondary); padding:10px 12px; border-radius:8px; border:1px solid var(--border-subtle); margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <div style="font-size:10px; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Salida / Resultado</div>
+          <div style="font-size:10px; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Precio de Salida (Realizado)</div>
           <div id="dt-exit-info" class="cell-mono" style="font-size:13px; font-weight:600; margin-top:2px;">—</div>
         </div>
         <div id="dt-pnl-info" class="cell-mono" style="font-size:18px; font-weight:800;">—</div>
@@ -1074,7 +1243,7 @@
 <script>
 /* ─── CONFIGURACIÓN CLOUDFLARE WORKER Y URL TUTORIAL YOUTUBE ─── */
 const AUTH_WORKER_URL = "https://auth-diario-tlr.officialthelongrun.workers.dev";
-const YOUTUBE_TUTORIAL_URL = "https://youtu.be/P9CIKdhM4uM";
+const YOUTUBE_TUTORIAL_URL = "https://youtu.be/PEGA_AQUI_TU_ENLACE";
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
 function fmt(num) {
@@ -1083,6 +1252,119 @@ function fmt(num) {
 function fmtPrice(num) {
   if (num === null || num === undefined || isNaN(num) || num === '') return '—';
   return parseFloat(num).toLocaleString('es-ES', { maximumFractionDigits: 5 });
+}
+
+/* ─── HELPERS DE PARSEO NUMÉRICO, SALIDAS PARCIALES Y ESTADO ABIERTA/CERRADA ─── */
+function parseLocaleNumber(val) {
+  if (val === null || val === undefined || val === '') return NaN;
+  if (typeof val === 'number') return val;
+  let s = String(val).trim().replace(/\s+/g, '');
+  if (s.includes(',') && s.includes('.')) {
+    if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else {
+      s = s.replace(/,/g, '');
+    }
+  } else if (s.includes(',')) {
+    s = s.replace(',', '.');
+  }
+  return parseFloat(s);
+}
+
+function parsePartialsFromNotes(notes) {
+  if (!notes) return [];
+  const str = String(notes);
+  const blockMatch = str.match(/\[Salidas parciales:\s*([^\]]+)\]/i);
+  const results = [];
+
+  if (blockMatch && blockMatch[1]) {
+    const segments = blockMatch[1].split('|');
+    segments.forEach(seg => {
+      const m = seg.trim().match(/([\d.,]+)\s*acc\s*@\s*\$?\s*([\d.,]+)/i);
+      if (m) {
+        const shares = parseLocaleNumber(m[1]);
+        const price = parseLocaleNumber(m[2]);
+        if (!isNaN(shares) && !isNaN(price) && shares > 0 && price > 0) {
+          results.push({ shares, price });
+        }
+      }
+    });
+    return results;
+  }
+
+  // Compatibilidad con formato antiguo multilínea [Salidas Parciales]:
+  const legacyRegex = /•\s*Venta\s*\d+:\s*([\d.,]+)\s*acc\s*a\s*\$?\s*([\d.,]+)/gi;
+  let legacyMatch;
+  while ((legacyMatch = legacyRegex.exec(str)) !== null) {
+    const shares = parseLocaleNumber(legacyMatch[1]);
+    const price = parseLocaleNumber(legacyMatch[2]);
+    if (!isNaN(shares) && !isNaN(price) && shares > 0 && price > 0) {
+      results.push({ shares, price });
+    }
+  }
+  return results;
+}
+
+function stripPartialsFromNotes(notes) {
+  if (!notes) return '';
+  let cleaned = String(notes).replace(/\[Salidas parciales:\s*[^\]]*\]\s*\n?/gi, '');
+  cleaned = cleaned.replace(/\n?\[Salidas Parciales\]:(?:\n•\s*Venta\s*\d+:[^\n]*)*/gi, '');
+  return cleaned.trim();
+}
+
+function getTradePartialInfo(t) {
+  const totalShares = parseLocaleNumber(t && t.shares);
+  const hasValidTotal = !isNaN(totalShares) && totalShares > 0;
+  let partials = parsePartialsFromNotes(t && t.notes);
+
+  if (partials.length === 0 && t && Array.isArray(t.partials) && t.partials.length > 0) {
+    partials = t.partials
+      .map(p => ({ shares: parseLocaleNumber(p.shares), price: parseLocaleNumber(p.price) }))
+      .filter(p => !isNaN(p.shares) && !isNaN(p.price) && p.shares > 0 && p.price > 0);
+  }
+
+  if (partials.length === 0) {
+    return {
+      hasPartials: false,
+      isPartialOpen: false,
+      partials: [],
+      soldShares: 0,
+      totalShares: hasValidTotal ? totalShares : 0,
+      remainingShares: 0,
+      avgExitPrice: null
+    };
+  }
+
+  let soldShares = 0;
+  let totalAmount = 0;
+  partials.forEach(p => {
+    soldShares += p.shares;
+    totalAmount += p.shares * p.price;
+  });
+
+  const avgExitPrice = soldShares > 0 ? (totalAmount / soldShares) : null;
+  const remainingShares = hasValidTotal ? Math.max(0, totalShares - soldShares) : 0;
+  const isPartialOpen = hasValidTotal ? (soldShares < (totalShares - 1e-6)) : false;
+
+  return {
+    hasPartials: true,
+    isPartialOpen,
+    partials,
+    soldShares,
+    totalShares: hasValidTotal ? totalShares : soldShares,
+    remainingShares,
+    avgExitPrice
+  };
+}
+
+function isTradeOpen(t) {
+  if (!t) return false;
+  const partialInfo = getTradePartialInfo(t);
+  if (partialInfo.hasPartials && partialInfo.isPartialOpen) {
+    return true;
+  }
+  const hasExit = t.exit !== '' && t.exit !== null && t.exit !== undefined && !isNaN(parseLocaleNumber(t.exit));
+  return !hasExit;
 }
 
 /* ─── HELPERS DE GESTIÓN TIPO DE OPERACIÓN (TRADE vs SWING) EN NOTAS ─── */
@@ -1100,7 +1382,8 @@ function getTradeOpType(t) {
 
 function getCleanNotes(notes) {
   if (!notes) return '';
-  return String(notes).replace(/\[TIPO:\s*(TRADE|SWING)\]\s*\n?/gi, '').trim();
+  const withoutType = String(notes).replace(/\[TIPO:\s*(TRADE|SWING)\]\s*\n?/gi, '');
+  return stripPartialsFromNotes(withoutType);
 }
 
 /* ─── TEMA CLARO / OSCURO ─── */
@@ -1170,7 +1453,7 @@ function onTickerInput(val) {
 /* ─── TASA EUR/USD MANUAL / ESTÁTICA ─── */
 let currentFxRate = 1.10;
 
-/* ─── ESTADO LOCAL-FIRST ─── */
+/* ─── ESTADO LOCAL-FIRST Y FILTROS HISTORIAL ─── */
 let userProfile = {
   name: 'Mi Cuenta',
   hasSubaccounts: false,
@@ -1179,6 +1462,8 @@ let userProfile = {
 };
 
 let currentOpType = 'TRADE';
+let filterOpenOnly = false;
+let currentTypeFilter = 'ALL';
 let computedUserShares = 0;
 let computedTotalShares = 0;
 let trades = [];
@@ -1199,6 +1484,60 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('set-tutorial-link').href = YOUTUBE_TUTORIAL_URL;
   cargarBaseTickersCompleta();
   comprobarSesionComunidad();
+});
+
+/* ─── DESPLEGABLE PERSONALIZADO TIPO DE OPERACIÓN Y FILTRO SOLO ABIERTAS ─── */
+function toggleOpenOnlyFilter() {
+  filterOpenOnly = !filterOpenOnly;
+  const btn = document.getElementById('openOnlyFilterBtn');
+  if (btn) {
+    btn.classList.toggle('active', filterOpenOnly);
+    btn.setAttribute('aria-pressed', filterOpenOnly ? 'true' : 'false');
+  }
+  renderTable();
+}
+
+function toggleTypeDropdown(e) {
+  if (e) e.stopPropagation();
+  const dropdown = document.getElementById('typeFilterDropdown');
+  const btn = document.getElementById('typeFilterBtn');
+  const isOpen = dropdown.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+function closeTypeDropdown() {
+  const dropdown = document.getElementById('typeFilterDropdown');
+  const btn = document.getElementById('typeFilterBtn');
+  if (dropdown) dropdown.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function selectTypeFilter(val) {
+  currentTypeFilter = val;
+  const btn = document.getElementById('typeFilterBtn');
+  btn.classList.remove('filter-trade', 'filter-swing');
+  if (val === 'TRADE') btn.classList.add('filter-trade');
+  if (val === 'SWING') btn.classList.add('filter-swing');
+
+  document.querySelectorAll('#typeFilterDropdown .filter-dropdown-item').forEach(item => {
+    item.classList.toggle('selected', item.getAttribute('data-value') === val);
+  });
+
+  closeTypeDropdown();
+  renderTable();
+}
+
+document.addEventListener('click', (e) => {
+  const dropdown = document.getElementById('typeFilterDropdown');
+  if (dropdown && !dropdown.contains(e.target)) {
+    closeTypeDropdown();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeTypeDropdown();
+  }
 });
 
 /* ─── FLUJO DE VALIDACIÓN CADA 30 DÍAS ─── */
@@ -1397,10 +1736,10 @@ function onCalcCapitalUsdChange() {
 
 function onCalcEntryChange() {
   const entry = parseFloat(document.getElementById('c-entry').value) || 0;
-  const stopPct = parseFloat(document.getElementById('c-stop-pct').value) || 0;
-  if (entry > 0 && stopPct > 0) {
-    const stopPrice = entry * (1 - (stopPct / 100));
-    document.getElementById('c-stop-price').value = stopPrice.toFixed(2);
+  const stopPrice = parseFloat(document.getElementById('c-stop-price').value) || 0;
+  if (entry > 0 && stopPrice > 0) {
+    const stopPct = ((entry - stopPrice) / entry) * 100;
+    document.getElementById('c-stop-pct').value = stopPct > 0 ? stopPct.toFixed(2) : '0.00';
   }
   recalcPositionSize();
 }
@@ -1425,7 +1764,7 @@ function onCalcStopPctChange() {
   recalcPositionSize();
 }
 
-/* ─── DIMENSIONAMIENTO Y REGLA ESTRICTA ADR ─── */
+/* ─── DIMENSIONAMIENTO, RIESGO REAL Y REGLA ESTRICTA ADR ─── */
 function recalcPositionSize() {
   const capUsd = parseFloat(document.getElementById('c-cap-usd').value) || 0;
   const riskPct = parseFloat(document.getElementById('c-risk-pct').value) || 0;
@@ -1434,16 +1773,16 @@ function recalcPositionSize() {
   const stopPct = parseFloat(document.getElementById('c-stop-pct').value) || 0;
   const adr = parseFloat(document.getElementById('c-adr').value) || 0;
 
-  const r1Usd = capUsd * (riskPct / 100);
-  document.getElementById('c-risk-usd').value = `$${fmt(r1Usd)}`;
-
+  const theoreticalR1Usd = capUsd * (riskPct / 100);
   const riskPerShare = entry - stopPrice;
   let totalShares = 0;
 
-  if (entry > 0 && stopPrice > 0 && riskPerShare > 0 && r1Usd > 0) {
-    totalShares = Math.floor(r1Usd / riskPerShare);
+  if (entry > 0 && stopPrice > 0 && riskPerShare > 0 && theoreticalR1Usd > 0) {
+    totalShares = Math.floor(theoreticalR1Usd / riskPerShare);
+    const actualRiskUsd = totalShares * riskPerShare;
     const capitalBuy = totalShares * entry;
 
+    document.getElementById('c-risk-usd').value = `$${fmt(actualRiskUsd)}`;
     document.getElementById('res-hero-shares').textContent = totalShares.toLocaleString('es-ES');
     document.getElementById('res-capital-buy').textContent = `$${fmt(capitalBuy)}`;
     document.getElementById('res-risk-per-share').textContent = `$${fmt(riskPerShare)}`;
@@ -1452,6 +1791,7 @@ function recalcPositionSize() {
     document.getElementById('res-target-2r').textContent = `$${fmtPrice(entry + (2 * riskPerShare))}`;
     document.getElementById('res-target-3r').textContent = `$${fmtPrice(entry + (3 * riskPerShare))}`;
   } else {
+    document.getElementById('c-risk-usd').value = `$${fmt(theoreticalR1Usd)}`;
     document.getElementById('res-hero-shares').textContent = `0`;
     document.getElementById('res-capital-buy').textContent = `$0.00`;
     document.getElementById('res-user-pct').textContent = `0.00%`;
@@ -1590,7 +1930,7 @@ function recalcPartials() {
   const isPartials = document.getElementById('f-has-partials').checked;
   if (!isPartials) return;
 
-  const totalShares = parseFloat(document.getElementById('f-shares').value) || 0;
+  const totalShares = parseLocaleNumber(document.getElementById('f-shares').value) || 0;
   const shareInputs = document.querySelectorAll('.partial-shares');
   const priceInputs = document.querySelectorAll('.partial-price');
   
@@ -1598,8 +1938,8 @@ function recalcPartials() {
   let accumulatedAmount = 0;
 
   shareInputs.forEach((inp, idx) => {
-    const s = parseFloat(inp.value) || 0;
-    const p = parseFloat(priceInputs[idx].value) || 0;
+    const s = parseLocaleNumber(inp.value) || 0;
+    const p = parseLocaleNumber(priceInputs[idx].value) || 0;
     accumulatedShares += s;
     accumulatedAmount += (s * p);
   });
@@ -1626,13 +1966,23 @@ function recalcPartials() {
 
 function autoCalcularPnL() {
   const dir = document.getElementById('f-direction').value;
-  const entry = parseFloat(document.getElementById('f-entry').value);
-  const exit = parseFloat(document.getElementById('f-exit').value);
-  const shares = parseFloat(document.getElementById('f-shares').value);
+  const entry = parseLocaleNumber(document.getElementById('f-entry').value);
+  const exit = parseLocaleNumber(document.getElementById('f-exit').value);
+  const totalShares = parseLocaleNumber(document.getElementById('f-shares').value);
+  const isPartials = document.getElementById('f-has-partials').checked;
 
-  if (isNaN(entry) || isNaN(exit) || isNaN(shares) || shares <= 0) return;
+  let effectiveShares = totalShares;
+  if (isPartials) {
+    let soldShares = 0;
+    document.querySelectorAll('.partial-shares').forEach(inp => {
+      soldShares += (parseLocaleNumber(inp.value) || 0);
+    });
+    effectiveShares = soldShares;
+  }
 
-  const pnl = dir === 'LONG' ? (exit - entry) * shares : (entry - exit) * shares;
+  if (isNaN(entry) || isNaN(exit) || isNaN(effectiveShares) || effectiveShares <= 0) return;
+
+  const pnl = dir === 'LONG' ? (exit - entry) * effectiveShares : (entry - exit) * effectiveShares;
   document.getElementById('f-pnl').value = pnl.toFixed(2);
 }
 
@@ -1646,11 +1996,16 @@ function openTradeDetail(id) {
   opBadge.textContent = opType;
   opBadge.className = `badge ${opType === 'SWING' ? 'badge-swing' : 'badge-trade'}`;
 
-  const isClosed = (t.exit !== '' && t.exit !== null && !isNaN(parseFloat(t.exit))) || 
-                   (t.pnl !== '' && t.pnl !== null && !isNaN(parseFloat(t.pnl)));
+  const partialInfo = getTradePartialInfo(t);
+  const openFlag = isTradeOpen(t);
 
   const statusBadge = document.getElementById('dt-status-badge');
-  if (isClosed) {
+  if (partialInfo.isPartialOpen) {
+    statusBadge.textContent = `🟢 ABIERTA · Parcial (${partialInfo.remainingShares} rest.)`;
+    statusBadge.className = 'badge';
+    statusBadge.style.background = 'var(--green-dim)';
+    statusBadge.style.color = 'var(--green-light)';
+  } else if (!openFlag) {
     statusBadge.textContent = '⚪ CERRADA';
     statusBadge.className = 'badge';
     statusBadge.style.background = 'var(--border)';
@@ -1666,14 +2021,29 @@ function openTradeDetail(id) {
   document.getElementById('dt-date').textContent = formatDate(t.date);
   document.getElementById('dt-setup').textContent = t.setup || '—';
   
-  const shares = parseFloat(t.shares) || 0;
-  const entry = parseFloat(t.entry) || 0;
-  const stop = parseFloat(t.stop) || 0;
-  const exit = parseFloat(t.exit) || 0;
-  const pnl = (t.pnl !== '' && t.pnl !== null) ? parseFloat(t.pnl) : null;
+  const shares = parseLocaleNumber(t.shares) || 0;
+  const entry = parseLocaleNumber(t.entry) || 0;
+  const stop = parseLocaleNumber(t.stop) || 0;
+  const exit = partialInfo.hasPartials && partialInfo.avgExitPrice !== null
+    ? partialInfo.avgExitPrice
+    : (parseLocaleNumber(t.exit) || 0);
+  const pnl = (t.pnl !== '' && t.pnl !== null && !isNaN(parseLocaleNumber(t.pnl))) ? parseLocaleNumber(t.pnl) : null;
 
-  document.getElementById('dt-shares').textContent = shares > 0 ? shares.toLocaleString('es-ES') : '—';
+  if (partialInfo.isPartialOpen && shares > 0) {
+    document.getElementById('dt-shares').textContent = `${shares.toLocaleString('es-ES')} (${partialInfo.soldShares} vend. · ${partialInfo.remainingShares} rest.)`;
+  } else {
+    document.getElementById('dt-shares').textContent = shares > 0 ? shares.toLocaleString('es-ES') : '—';
+  }
+
   document.getElementById('dt-invested').textContent = (shares > 0 && entry > 0) ? `$${fmt(shares * entry)}` : '—';
+
+  const riskUsdEl = document.getElementById('info-risk-usd');
+  if (shares > 0 && entry > 0 && stop > 0) {
+    const monetaryRisk = shares * Math.abs(entry - stop);
+    riskUsdEl.textContent = `$${fmt(monetaryRisk)}`;
+  } else {
+    riskUsdEl.textContent = '—';
+  }
 
   document.getElementById('dt-entry').textContent = entry > 0 ? `$${fmtPrice(entry)}` : '—';
   document.getElementById('dt-stop').textContent = stop > 0 ? `$${fmtPrice(stop)}` : '—';
@@ -1704,7 +2074,7 @@ function openTradeDetail(id) {
   }
 
   const exitBox = document.getElementById('dt-exit-box');
-  if (isClosed) {
+  if (!openFlag || partialInfo.hasPartials) {
     exitBox.style.display = 'flex';
     let rText = '';
     if (entry > 0 && stop > 0 && exit > 0 && riskPerShare > 0) {
@@ -1712,7 +2082,8 @@ function openTradeDetail(id) {
       const rValue = reward / riskPerShare;
       rText = ` (${rValue >= 0 ? '+' : ''}${fmt(rValue)} R)`;
     }
-    document.getElementById('dt-exit-info').textContent = exit > 0 ? `$${fmtPrice(exit)}${rText}` : 'Cerrada';
+    const partialSuffix = partialInfo.isPartialOpen ? ' (parcial)' : '';
+    document.getElementById('dt-exit-info').textContent = exit > 0 ? `$${fmtPrice(exit)}${partialSuffix}${rText}` : 'Cerrada';
     
     if (pnl !== null) {
       const pnlPrefix = pnl >= 0 ? '+' : '-';
@@ -1755,9 +2126,9 @@ function refreshApp() {
   let chronoTrades = [...trades].sort((a,b) => new Date(a.date) - new Date(b.date));
   
   computedTrades = chronoTrades.map(t => {
-    const pnl = t.pnl !== '' && t.pnl !== null ? parseFloat(t.pnl) : 0;
+    const pnl = t.pnl !== '' && t.pnl !== null ? parseLocaleNumber(t.pnl) : 0;
     const capAtTrade = running;
-    running += pnl;
+    running += (isNaN(pnl) ? 0 : pnl);
     return { ...t, runningCap: capAtTrade, finalCap: running };
   });
 
@@ -1778,14 +2149,20 @@ function updateSetupOptions() {
 function renderTable() {
   const tbody = document.getElementById('tradeTableBody');
   const searchTicker = (document.getElementById('tickerSearchInput')?.value || '').toUpperCase().trim();
-  const filterType = document.getElementById('typeFilterSelect')?.value || 'ALL';
   
+  const openCount = computedTrades.filter(t => isTradeOpen(t)).length;
+  const openCountEl = document.getElementById('openTradesCount');
+  if (openCountEl) openCountEl.textContent = openCount;
+
   let sorted = [...computedTrades].reverse(); 
   if (searchTicker) {
     sorted = sorted.filter(t => (t.symbol || '').toUpperCase().includes(searchTicker));
   }
-  if (filterType !== 'ALL') {
-    sorted = sorted.filter(t => getTradeOpType(t) === filterType);
+  if (currentTypeFilter !== 'ALL') {
+    sorted = sorted.filter(t => getTradeOpType(t) === currentTypeFilter);
+  }
+  if (filterOpenOnly) {
+    sorted = sorted.filter(t => isTradeOpen(t));
   }
 
   if (!sorted.length) {
@@ -1796,19 +2173,29 @@ function renderTable() {
   tbody.innerHTML = sorted.map(t => {
     const opType = getTradeOpType(t);
     const opBadgeCls = opType === 'SWING' ? 'badge-swing' : 'badge-trade';
+    const partialInfo = getTradePartialInfo(t);
 
-    const pnl = t.pnl !== '' && t.pnl !== null ? parseFloat(t.pnl) : null;
+    const pnl = t.pnl !== '' && t.pnl !== null && !isNaN(parseLocaleNumber(t.pnl)) ? parseLocaleNumber(t.pnl) : null;
     const pnlText = pnl !== null ? `${pnl >= 0 ? '+' : '-'}$${fmt(Math.abs(pnl))}` : '—';
     const badgeCls = t.direction === 'LONG' ? 'badge-long' : 'badge-short';
     
+    const effectiveExit = partialInfo.hasPartials && partialInfo.avgExitPrice !== null
+      ? partialInfo.avgExitPrice
+      : t.exit;
+
+    let exitCellHtml = fmtPrice(effectiveExit);
+    if (partialInfo.isPartialOpen) {
+      exitCellHtml = `${fmtPrice(effectiveExit)} <span class="badge badge-partial">${partialInfo.soldShares}/${partialInfo.totalShares}</span>`;
+    }
+
     let rText = '—';
     let rClass = '';
-    if (t.entry && t.stop && t.exit) {
-      const entry = parseFloat(t.entry);
-      const stop = parseFloat(t.stop);
-      const exit = parseFloat(t.exit);
+    if (t.entry && t.stop && effectiveExit) {
+      const entry = parseLocaleNumber(t.entry);
+      const stop = parseLocaleNumber(t.stop);
+      const exit = parseLocaleNumber(effectiveExit);
       const risk = Math.abs(entry - stop);
-      if (risk > 0) {
+      if (risk > 0 && !isNaN(exit)) {
         let reward = t.direction === 'LONG' ? (exit - entry) : (entry - exit);
         const rValue = reward / risk;
         rText = `${rValue >= 0 ? '+' : ''}${fmt(rValue)} R`;
@@ -1828,7 +2215,7 @@ function renderTable() {
       <td><span class="tag-pill">${t.setup || '—'}</span></td>
       <td class="cell-mono">${fmtPrice(t.entry)}</td>
       <td class="cell-mono">${fmtPrice(t.stop)}</td>
-      <td class="cell-mono">${fmtPrice(t.exit)}</td>
+      <td class="cell-mono">${exitCellHtml}</td>
       <td class="cell-mono" style="color: var(--${rClass === 'positive' ? 'green-light' : (rClass === 'negative' ? 'red' : 'text-primary')})"><strong>${rText}</strong></td>
       <td class="cell-mono" style="color: var(--${pnl >= 0 ? 'green-light' : 'red'})">${pnlText}</td>
       <td>${chartBtn}</td>
@@ -1849,7 +2236,7 @@ function formatDate(d) {
 
 function updateStats() {
   const baseCap = userProfile.accounts[0] ? userProfile.accounts[0].eur : 10000;
-  const closed = computedTrades.filter(t => t.pnl !== '' && t.pnl !== null);
+  const closed = computedTrades.filter(t => t.pnl !== '' && t.pnl !== null && !isTradeOpen(t));
   const currentCap = closed.length ? closed[closed.length - 1].finalCap : baseCap;
   
   setEl('stat-initial-cap', `$${fmt(baseCap)}`);
@@ -1865,7 +2252,7 @@ function updateStats() {
 
   closed.forEach(t => {
     const dt = new Date(t.date);
-    const p = parseFloat(t.pnl);
+    const p = parseLocaleNumber(t.pnl) || 0;
     if (dt.getFullYear() === cYear) {
       ytdPnl += p;
       if (dt.getMonth() === cMonth) monthPnl += p;
@@ -1883,14 +2270,14 @@ function updateStats() {
   setEl('stat-month-pct', `${monthPct >= 0 ? '+' : ''}${fmt(monthPct)}%`, monthPct >= 0 ? 'positive' : 'negative');
   document.getElementById('stat-month-sub').textContent = `Neto mes: ${monthPnl >= 0 ? '+' : '-'}$${fmt(Math.abs(monthPnl))}`;
 
-  const wins = closed.filter(t => parseFloat(t.pnl) >= 0);
+  const wins = closed.filter(t => (parseLocaleNumber(t.pnl) || 0) >= 0);
   if (closed.length) {
     const wr = (wins.length / closed.length * 100);
     setEl('stat-winrate', `${fmt(wr)}%`, wr >= 50 ? 'positive' : 'negative');
     
     let streak = 0, type = '';
     for (let i = closed.length - 1; i >= 0; i--) {
-      const isWin = parseFloat(closed[i].pnl) >= 0;
+      const isWin = (parseLocaleNumber(closed[i].pnl) || 0) >= 0;
       if (i === closed.length - 1) { streak = 1; type = isWin ? 'W' : 'L'; }
       else if ((isWin && type === 'W') || (!isWin && type === 'L')) streak++;
       else break;
@@ -1948,10 +2335,10 @@ function renderCalendar() {
 
   for (let i = 1; i <= daysInMonth; i++) {
     const dStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-    const dayTrades = computedTrades.filter(t => t.date === dStr && t.pnl !== '' && t.pnl !== null);
+    const dayTrades = computedTrades.filter(t => t.date === dStr && t.pnl !== '' && t.pnl !== null && !isTradeOpen(t));
     
     if (dayTrades.length > 0) {
-      const dayPnl = dayTrades.reduce((sum, t) => sum + parseFloat(t.pnl), 0);
+      const dayPnl = dayTrades.reduce((sum, t) => sum + (parseLocaleNumber(t.pnl) || 0), 0);
       const cls = dayPnl > 0 ? 'win' : (dayPnl < 0 ? 'loss' : 'neutral');
       const prefix = dayPnl > 0 ? '+' : '';
       grid.innerHTML += `<div class="cal-day ${cls}">
@@ -2024,20 +2411,20 @@ function openEditModal(id) {
   document.getElementById('f-direction').value = t.direction;
   document.getElementById('f-setup').value = t.setup || '';
   document.getElementById('f-shares').value = t.shares || '';
-  document.getElementById('f-pnl').value = t.pnl;
+  document.getElementById('f-pnl').value = t.pnl !== null && t.pnl !== undefined ? t.pnl : '';
   document.getElementById('f-entry').value = t.entry || '';
   document.getElementById('f-stop').value = t.stop || '';
   document.getElementById('f-exit').value = t.exit || '';
   document.getElementById('f-notes').value = getCleanNotes(t.notes);
 
-  const hasPartials = Array.isArray(t.partials) && t.partials.length > 0;
-  document.getElementById('f-has-partials').checked = hasPartials;
+  const partialInfo = getTradePartialInfo(t);
+  document.getElementById('f-has-partials').checked = partialInfo.hasPartials;
   document.getElementById('partials-list').innerHTML = '';
   
-  if (hasPartials) {
-    t.partials.forEach(p => addPartialRow(p.shares, p.price));
+  if (partialInfo.hasPartials) {
+    partialInfo.partials.forEach(p => addPartialRow(p.shares, p.price));
   }
-  togglePartialsSection(hasPartials);
+  togglePartialsSection(partialInfo.hasPartials);
 
   if (currentImage) {
     document.getElementById('uploadPreview').src = currentImage;
@@ -2068,36 +2455,41 @@ function saveTrade() {
   if (isPartials) {
     const sInputs = document.querySelectorAll('.partial-shares');
     const pInputs = document.querySelectorAll('.partial-price');
-    let summaryText = '\n[Salidas Parciales]:';
-    let count = 0;
+    const segments = [];
 
     sInputs.forEach((inp, idx) => {
-      const s = parseFloat(inp.value) || 0;
-      const p = parseFloat(pInputs[idx].value) || 0;
+      const s = parseLocaleNumber(inp.value) || 0;
+      const p = parseLocaleNumber(pInputs[idx].value) || 0;
       if (s > 0 && p > 0) {
         partialRecords.push({ shares: s, price: p });
-        count++;
-        summaryText += `\n• Venta ${count}: ${s} acc a $${fmtPrice(p)}`;
+        segments.push(`${s} acc @ $${fmtPrice(p)}`);
       }
     });
 
-    if (count > 0 && !cleanNotesVal.includes('[Salidas Parciales]:')) {
-      cleanNotesVal = cleanNotesVal ? `${cleanNotesVal}\n${summaryText}` : summaryText.trim();
+    if (segments.length > 0) {
+      const partialsTag = `[Salidas parciales: ${segments.join(' | ')}]`;
+      cleanNotesVal = cleanNotesVal ? `${partialsTag}\n${cleanNotesVal}` : partialsTag;
     }
   }
 
   const finalNotesWithTag = injectOpTypeIntoNotes(cleanNotesVal, opTypeVal);
+
+  const parsedShares = sharesVal !== '' ? parseLocaleNumber(sharesVal) : null;
+  const parsedPnl = pnlVal !== '' ? parseLocaleNumber(pnlVal) : null;
+  const parsedEntry = entryVal !== '' ? parseLocaleNumber(entryVal) : null;
+  const parsedStop = stopVal !== '' ? parseLocaleNumber(stopVal) : null;
+  const parsedExit = exitVal !== '' ? parseLocaleNumber(exitVal) : null;
 
   const data = {
     date: document.getElementById('f-date').value,
     symbol: symbolVal,
     direction: document.getElementById('f-direction').value,
     setup: document.getElementById('f-setup').value.trim(),
-    shares: sharesVal !== '' ? parseFloat(sharesVal) : null,
-    pnl: pnlVal !== '' ? parseFloat(pnlVal) : null,
-    entry: entryVal !== '' ? parseFloat(entryVal) : null,
-    stop: stopVal !== '' ? parseFloat(stopVal) : null,
-    exit: exitVal !== '' ? parseFloat(exitVal) : null,
+    shares: !isNaN(parsedShares) ? parsedShares : null,
+    pnl: !isNaN(parsedPnl) ? parsedPnl : null,
+    entry: !isNaN(parsedEntry) ? parsedEntry : null,
+    stop: !isNaN(parsedStop) ? parsedStop : null,
+    exit: !isNaN(parsedExit) ? parsedExit : null,
     notes: finalNotesWithTag,
     partials: partialRecords,
     image: currentImage
@@ -2129,7 +2521,7 @@ function renderChart() {
   const canvas = document.getElementById('equityChart');
   const ctx = canvas.getContext('2d');
   const baseCap = userProfile.accounts[0] ? userProfile.accounts[0].eur : 10000;
-  const closed = computedTrades.filter(t => t.pnl !== '' && t.pnl !== null);
+  const closed = computedTrades.filter(t => t.pnl !== '' && t.pnl !== null && !isTradeOpen(t));
   const isLight = document.body.classList.contains('light-theme');
   
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -2431,3 +2823,4 @@ function importarBackupJSON(event) {
 }
 </script>
 </body>
+</html>
